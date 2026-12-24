@@ -489,3 +489,23 @@
   }
 }
 
+
+/* Wide screens: settings in a sidebar, targets beside it */
+@media (min-width: 1100px) {
+  .app__header { padding: 0.9rem 2rem; }
+
+  .app__main {
+    max-width: 1600px;
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .app__section--origin { grid-column: 1; grid-row: 1; }
+  .app__section--tools { grid-column: 1; grid-row: 2; }
+  .app__section--targets { grid-column: 2; grid-row: 1 / span 2; }
+
+  .app__footer { padding: 0.75rem 2rem; }
+}

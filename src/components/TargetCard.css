@@ -421,3 +421,25 @@
 
 
 
+
+/* Wide cards: inputs on the left, LED output on the right */
+.target-card { container-type: inline-size; }
+
+@container (min-width: 760px) {
+  .target-card__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 470px;
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+
+  .target-card__content > * { grid-column: 1; min-width: 0; }
+
+  .target-card__content > .led-display,
+  .target-card__content > .sf-led-display {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    margin-top: 1rem;
+  }
+}
